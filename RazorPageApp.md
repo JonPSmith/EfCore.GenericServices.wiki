@@ -25,7 +25,7 @@ Here are two quite different ways to create a new entry in the database.
 A new `Author` entity is created directly by you creating the entity class directly and asking GenericServices to add it to the database, while a new `Book` entity, which is much more complex to set up, is created using a static method.
 Here is the links to the code
 
-1. Create `Author` - [Authors/Create.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Create.cshtml.cs)
+1. Create `Author` - [Authors/Create.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Create.cshtml.cs) using the entity class.
 2. Create `Book` - [Home/Create.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/Create.cshtml.cs) - this uses the DTO called
 [`CreateBookDto.cs`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/CreateBookDto.cs)
 
@@ -35,16 +35,16 @@ data to the user. Inside GenericServices the `Select` queries are build using
 [AutoMapper](https://automapper.org/).
 
 1. ReadMany `Author` - [Authors/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/ReadMany.cshtml.cs). This uses the simple DTO called 
-[`AuthorWithBookCountDto`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/AuthorController/Dtos/AuthorWithBookCountDto.cs)
+[`AuthorWithBookCountDto`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/AuthorController/Dtos/AuthorWithBookCountDto.cs).
 2. ReadMany `Book` - [Home/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/ReadMany.cshtml.cs) - this uses the DTO called
 [`BookListDto.cs`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDto.cs). Because the query is so complex you need to provide extra information to AutoMapper, which you can do via a `PerDtoConfig` file, in this case called 
-[`BookListDtoConfig`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDtoConfig.cs)
+[`BookListDtoConfig`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDtoConfig.cs).
 
 ### 3. Update `Author` and update `Book` (many)
 While the `Author` update is pretty simple the `Book` entity has a number of update commands. 
 I suggest you look at some of them to see what they do.
 
-1. Update `Author` - See [Authors/Edit](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs)
+1. Update `Author` - See [Authors/Edit](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs).
 2. Update `Book`
    - Update publication date [Home/ChangePubDate.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/ChangePubDate.cshtml.cs).
    - Add review [Home/AddReview.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddReview.cshtml.cs).
