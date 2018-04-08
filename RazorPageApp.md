@@ -1,42 +1,59 @@
-The GitHub repo contains an example ASP.NET Core Razor Pages application.
-If you clone the EfCore.GenericServices repo and press F5 then it will start.
-It uses a SQLite in-memory so that it will run anywhere (Windows, Mac and Linux),
-and always starts with a known set of data.
+The GitHub repo contains an example ASP.NET Core Razor Pages application, in the project
+[RazorPageApp](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/RazorPageApp).
 
-*NOTE: I use the term DTO (also known as a ViewModel) to mean a class containing a set of read/write
-properties that has been mapped to an entity class via the `ILinkToEntity<TEntity>` interface.*
+You can look at the code and also run the web application locally by cloning the repo and pressing F5.
+*NOTE: it uses a SQLite in-memory database so that it will run anywhere.*
 
-## Where the GenericServices commands are used
+## The EF Core Database
 
-The example application uses a mixture of approaches so that you can see them in action.
-Here are the examples of various commands.
+The EF Core database, in the [DataLayer](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer)
+has two key entity classes mapped to a database:
+1. [`Book` entity](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Book.cs)
+which is set up as a DDD-styled class, with create/update done via methods inside the class. 
+The RazorPageApp accesses this class, and its aggregates, via GenericServices and DTOs.
+2. [`Author` entity](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Author.cs)
+which is a standard-styled class, with create/update done via property setters.
+The RazorPageApp accesses this class directly, i.e. it uses the class `Author` directly.
 
-### 1. `ReadManyNoTracked<T>`
-There are two uses of this. The simplest is `ReadManyNoTracked<AuthorWithBookCountDto>` in
-[Author\Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Author/Index.cshtml.cs) which just shows the Author's name and the number of books they have authored.
+## The GenericServices' command examples
 
-The Book list is more complex, and can be found in
- [Home\Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/Index.cshtml.cs)
-It uses `ReadManyNoTracked<BookListDto>` method to produce the `Select` part of the query. 
-This particular query needs a `PerDtoConfig` class called 
-[`BookListDtoConfig`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDtoConfig.cs) to set up the AutoMapper Read mapping to get it to work.
+RazorPageApp gives you examples of most of the GenericServices' commands using both direct access and via DTOs.
+Here is a list of the CRUD pages, and where you can find the code.
 
-### 2. `ReadSingle<T>(keys)`
-This is used in many of the update methods to show the initial display needed for an update. 
-There are two forms: using an entity class or using a DTO.
+### 1. Create `Author` and create `Book`
+Here are two quite different ways to create a new entry in the database.
+A new `Author` entity is created directly by you creating the entity class directly and asking GenericServices to add it to the database, while a new `Book` entity, which is much more complex to set up, is created using a static method.
+Here is the links to the code
 
-I use one mapped to an entity class (`Author`) in ???
+1. Create `Author` - [Authors/Create.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Create.cshtml.cs)
+2. Create `Book` - [Home/Create.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/Create.cshtml.cs) - this uses the DTO called
+[`CreateBookDto.cs`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/CreateBookDto.cs)
 
-There are many examples using the DTO version. Have a look at
-[/Home/AddReview.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddPromotion.cshtml.cs), or any of the update in the `Pages/Home` directory.
+### 2. ReadMany `Author` and `Book`
+This shows how to use the  `ReadManyNoTracked<T>` command, which builds an EF Core `Select` query to show
+data to the user. Inside GenericServices the `Select` queries are build using 
+[AutoMapper](https://automapper.org/).
 
-### 3. `UpdateAndSave(entityOrDto)`
-This command will apply an update to an entity.
+1. ReadMany `Author` - [Authors/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/ReadMany.cshtml.cs). This uses the simple DTO called 
+[`AuthorWithBookCountDto`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/AuthorController/Dtos/AuthorWithBookCountDto.cs)
+2. ReadMany `Book` - [Home/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/ReadMany.cshtml.cs) - this uses the DTO called
+[`BookListDto.cs`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDto.cs). Because the query is so complex you need to provide extra information to AutoMapper, which you can do via a `PerDtoConfig` file, in this case called 
+[`BookListDtoConfig`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDtoConfig.cs)
 
+### 3. Update `Author` and update `Book` (many)
+While the `Author` update is pretty simple the `Book` entity has a number of update commands. 
+I suggest you look at some of them to see what they do.
 
-### 4. `CreateAndSave(entityOrDto)`
+1. Update `Author` - See [`Authors/Edit`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs)
+2. Update `Book`
+  a. Update publication date [`ChangePubDate`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/ChangePubDate.cshtml.cs).
+  b. Add review [`AddReview`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddReview.cshtml.cs).
+  c. Add a price promotion [`AddPromotion`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddPromotion.cshtml.cs).
+  d. Remove price promotion [`RemovePromotion`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/RemovePromotion.cshtml.cs).
 
+*Note: The last one, RemovePromotion, needs to define which method to call because there are no properties to provide, 
+so it can't work out that the `RemovePromotion` method needs to be called.
 
-### 5. `DeleteAndSave(
+### 4. Delete `Author` and `Book`
 
 
