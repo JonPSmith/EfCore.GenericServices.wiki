@@ -1,7 +1,7 @@
 The GitHub repo contains an example ASP.NET Core Razor Pages application, in the project
 [RazorPageApp](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/RazorPageApp).
 
-You can look at the code and also run the web application locally by cloning the repo and pressing F5.  
+You can look at the code, or run the web application locally by cloning the repo and pressing F5.  
 *NOTE: This web application uses a SQLite in-memory database so that it will run anywhere.*
 
 ## The EF Core Database
