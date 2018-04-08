@@ -35,10 +35,10 @@ data to the user. Inside GenericServices the `Select` queries are build using
 [AutoMapper](https://automapper.org/).
 
 1. ReadMany `Author` - [Authors/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/ReadMany.cshtml.cs). This uses the simple DTO called 
-[`AuthorWithBookCountDto`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/AuthorController/Dtos/AuthorWithBookCountDto.cs).
+[AuthorWithBookCountDto](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/AuthorController/Dtos/AuthorWithBookCountDto.cs).
 2. ReadMany `Book` - [Home/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/ReadMany.cshtml.cs) - this uses the DTO called
-[`BookListDto.cs`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDto.cs). Because the query is so complex you need to provide extra information to AutoMapper, which you can do via a `PerDtoConfig` file, in this case called 
-[`BookListDtoConfig`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDtoConfig.cs).
+[BookListDto.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDto.cs). Because the query is so complex you need to provide extra information to AutoMapper, which you can do via a `PerDtoConfig` file, in this case called 
+[BookListDtoConfig](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/ServiceLayer/HomeController/Dtos/BookListDtoConfig.cs).
 
 ### 3. Update `Author` and update `Book` (many)
 While the `Author` update is pretty simple the `Book` entity has a number of update commands. 
