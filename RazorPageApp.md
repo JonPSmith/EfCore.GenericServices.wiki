@@ -64,7 +64,7 @@ See the code for more explanations.
 in an customer's order.
 
 ### 5. Accessing the EF Core via the Context property
-Many times you will need to write direct EF Core code to setup other parts of the display or return.
-You can access the currecnt instance of the DbContext used by GenericServices via the `Context` property.
+Many times you will need to write direct EF Core code to setup other parts of the display or the entity being updated.
+You can access the instance of the DbContext vai GenericServices' `Context` property.
 You can see this in [Home/Create.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/Create.cshtml.cs#L37) code.
 
