@@ -30,7 +30,7 @@ If you already have these then that's fine - GenericServices can work with them 
 
 ----
 The **DDD-styled** entity classes are a bit more complicated, with any create or update 
-done via methods/constructors inside the entity class. Here is a shortened example
+done via methods/constructors inside the entity class. Here is an example
 ```csharp
 public class Order
 {
@@ -76,5 +76,9 @@ and its aggregates in step.
 
 ## Its your choice
 I'm not here to preach, but I have build GenericServices to support both types. 
-You choose which style you want to use. Personally I expect to use DDD-style for the complex entities in my database,
+You choose which style you want to use. 
+
+Personally I expect to use DDD-style for the complex entities in my database,
 but some simple entities, like say an address or a person's details, I most likely would build in standard-style.
+That way I get the advantages of the DDD-style where I need it, but I can quickly build standard style 
+where the entity has no rules/complication in it.
