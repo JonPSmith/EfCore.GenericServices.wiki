@@ -1,4 +1,4 @@
-** Examples **
+**Examples**
 * [[RazorPageApp]]
   - [Source code](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/RazorPageApp)
 
