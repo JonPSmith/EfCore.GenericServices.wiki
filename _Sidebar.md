@@ -7,4 +7,4 @@
 **Introduction/Overview**
 * [GenericServices Article](#)
 * [[What entity style to use?]]
-* [[How do DTOs work?]]
+* [[GenericServices and DTOs]]
