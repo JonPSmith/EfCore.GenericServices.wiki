@@ -4,17 +4,6 @@ The GitHub repo contains an example ASP.NET Core Razor Pages application, in the
 You can look at the code, or run the web application locally by cloning the repo and pressing F5.  
 *NOTE: This web application uses a SQLite in-memory database so that it will run anywhere.*
 
-## The EF Core Database
-
-The EF Core database, in the [DataLayer](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer)
-has two key entity classes mapped to a database:
-1. [`Book` entity](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Book.cs)
-which is set up as a DDD-styled class, with create/update done via methods inside the class. 
-The RazorPageApp accesses this class, and its aggregates, via GenericServices and DTOs.
-2. [`Author` entity](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Author.cs)
-which is a standard-styled class, with create/update done via property setters.
-The RazorPageApp accesses this class directly, i.e. it uses the class `Author` directly.
-
 ## The GenericServices' command examples
 
 RazorPageApp gives you examples of most of the GenericServices' commands using both direct access and via DTOs.
