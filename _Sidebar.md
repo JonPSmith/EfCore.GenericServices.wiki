@@ -7,6 +7,5 @@
 **Introduction/Overview**
 * [[Overview]]
 * [[GenericServices Article]]
-* [[Why GenericServices?]]
-* [[Why DDD-styled entities?]]
+* [[What entity style to use?]]
 * [[Dependency Injection]]
