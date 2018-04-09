@@ -26,7 +26,7 @@ public class Author
 }
 ```
 If you already have these then that's fine - GenericServices can work with them (it uses 
-[AutoMapper](https://automapper.org/) inside to read/write this style of entity classes.
+[AutoMapper](https://automapper.org/) inside to read/write this style of entity classes).
 
 ----
 The **DDD-styled** entity classes are a bit more complicated, with any create or update 
@@ -73,6 +73,8 @@ certain properties to not be null, and set in a specific way. This can be hidden
 that should only be updated by the parent entity (called the *root* entity). This keeps the root entity
 and its aggregates in step.
 * **The DDD-style means the property setters can be private**. One reason for using a DDD-style is to “lock down” the entity, i.e. you cannot alter any of the properties or relationships directly.
+
+GenericServices will match the properties in the DTO to the parameters in the methods/constructors and then build LINQ commands to call the method/constructor (which is very fast).
 
 ## Its your choice
 I'm not here to preach, but I have build GenericServices to support both types. 
