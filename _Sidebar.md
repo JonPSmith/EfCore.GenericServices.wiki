@@ -5,7 +5,6 @@
   - [Source code](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer)
 
 **Introduction/Overview**
-* [[Overview]]
-* [[GenericServices Article]]
+* [GenericServices Article](#)
 * [[What entity style to use?]]
-* [[Dependency Injection]]
+* [[How do DTOs work?]]
