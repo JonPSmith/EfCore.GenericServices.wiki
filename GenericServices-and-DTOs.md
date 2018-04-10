@@ -44,6 +44,7 @@ public class ChangePubDateDto : ILinkToEntity<Book>
 }
 ```
 The DTO above would only update the `PublishedOn` property in the `Book` entity.  
+
 *Advanced notes: If working with standard-styled entities then the AutoMapper save mapping has a rule to exclude 
 properties that are null or have the `ReadOnly(true)` attribute. 
 If working with DDD-styled entities then the `ReadOnly(true)` attribute removes the property from matching
