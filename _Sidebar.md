@@ -1,7 +1,7 @@
 **Examples**
 * [[RazorPageApp]]
   - [Source code](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/RazorPageApp)
-* [[EF Core DataLayer]]
+* [[EF Core database]]
   - [Source code](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer)
 
 **Introduction/Overview**
