@@ -1,0 +1,23 @@
+The update of an entity in the database uses CrudServices's `UpdateAndSave` method.
+In web applications this has a typical two-stage update consisting of
+1. `ReadSingle<EntityOrDto>(key)` to show the user the current state, some of which will be editable.
+2. `UpdateAndSave(Data)` to update the entity.
+
+The RazorAppPage application contains multiple examples of the use of the `UpdateAndSave` method:
+### Updates of DDD-styled entity classes
+- [Pages/Home/ChangePubDate](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/ChangePubDate.cshtml.cs) - updates book's PublishedOn property.
+- [Pages/Home/AddReview](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddReview.cshtml.cs) - adds a new review to the book.
+- [Pages/Home/AddPromotion](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddPromotion.cshtml.cs) - adds/updates a price promotion on a book.
+- [Pages/Home/RemovePromotion](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/RemovePromotion.cshtml.cs) - removes a price promotion on a book (**See note 3**).
+### Updates of standard-styled entity classes
+- [Pages/Authors/Edit](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs) - updates an `Author` entity using the AutoMapper Save mapping.
+
+## Notes
+1. GenericServices first tries to find any methods to update the entity, otherwise it tries to use AutoMapper.
+2. You can state exactly what type/name of method/AutoMapper you want to use, by providing a second parameter to the command, e.g. `_service.UpdateAndSave(Data, "RemovePromotion")`. This is useful if there are multiple methods that will match the DTO non-read-only properties. The options for the second parameter are:
+   - **methodName** - use a specific named static method, e.g. "AddPromotion"
+   - **methodName(n)** - use a specific named static method with n parameters, e.g. "AddPromotion(3)"
+   - **AutoMapper** - use AutoMapper's save mapping to copy the DTO into the entity
+3. For methods with no parameters, e.g. "RemovePromotion", you must define the method name either in the second parameter of the call, or by providing a PerDtoConfig to the DTO with the `UpdateMethod` overriden with the name.
+
+
