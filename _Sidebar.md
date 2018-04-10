@@ -8,3 +8,10 @@
 * [GenericServices Article](#)
 * [[What entity style to use?]]
 * [[GenericServices and DTOs]]
+
+**"How to" section**
+* Example CRUD
+  - [[Create]]
+  - [[Read]]
+  - [[Update]]
+  - [[Delete]]
