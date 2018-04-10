@@ -13,7 +13,7 @@ The RazorAppPage application contains multiple examples of the use of the `Updat
 - [Pages/Authors/Edit](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs) - updates an `Author` entity using the AutoMapper Save mapping.
 
 ## Notes
-1. GenericServices first tries to find any methods to update the entity, otherwise it tries to use AutoMapper.
+1. If the entity class has any methods that return `void` or `IStatusGeneric` then it will look at these to do the update. Otherwise it tries to use AutoMapper.
 2. You can state exactly what type/name of method/AutoMapper you want to use, by providing a second parameter to the command, e.g. `_service.UpdateAndSave(Data, "RemovePromotion")`. This is useful if there are multiple methods that will match the DTO non-read-only properties. The options for the second parameter are:
    - **methodName** - use a specific named static method, e.g. "AddPromotion"
    - **methodName(n)** - use a specific named static method with n parameters, e.g. "AddPromotion(3)"
