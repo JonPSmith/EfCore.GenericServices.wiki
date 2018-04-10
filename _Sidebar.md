@@ -8,6 +8,7 @@
 * [GenericServices Article](#)
 * [[What entity style to use?]]
 * [[GenericServices and DTOs]]
+* [[Performance]]
 
 **"How to" section**
 * Example CRUD
