@@ -20,7 +20,7 @@ The RazorAppPage application contains multiple examples of the use of the `Updat
    - **methodName** - use a specific named static method, e.g. "AddPromotion"
    - **methodName(n)** - use a specific named static method with n parameters, e.g. "AddPromotion(3)"
    - **AutoMapper** - use AutoMapper's save mapping to copy the DTO into the entity
-4. For methods with no parameters, e.g. "RemovePromotion", you must define the method name either by
+4. For methods with no parameters, e.g. `RemovePromotion()` method in `Book` entity, you must define the method name either by:
    - Creating a DTO name that will select the method (see note 2)
    - Providing a second parameter of the call, e.g. `_service.UpdateAndSave(Data, "RemovePromotion")`
    - or by providing a PerDtoConfig to the DTO with the `UpdateMethod` overriden with the name.
