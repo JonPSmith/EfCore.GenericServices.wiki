@@ -27,6 +27,9 @@ public class Author
 ```
 If you already have these then that's fine - GenericServices can work with them (it uses 
 [AutoMapper](https://automapper.org/) inside to read/write this style of entity classes).
+The down side is you MUST be careful to add `[ReadOnly(true)]` attributes to and DTO 
+properties that are read, but should not be written back to the database  
+*(see [DTO - ReadOnly attribute](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#readonlytrue---tells-genericservices-which-properties-are-only-for-read-not-write) for more on this)*.
 
 ----
 The **DDD-styled** entity classes are a bit more complicated, with any create or update 
