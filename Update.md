@@ -12,6 +12,12 @@ The RazorAppPage application contains multiple examples of the use of the `Updat
 ### Updates of standard-styled entity classes
 - [Pages/Authors/Edit](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs) - updates an `Author` entity using the AutoMapper Save mapping.
 
+**Security issue**  
+For standard-styled entity classes, or any updates done by AutoMapper it is really important to use the
+`[ReadOnly(true)]` attribute to mark those properties you DON'T want updated in the database (see 
+[this doc](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#readonlytrue---tells-genericservices-which-properties-are-only-for-read-not-write)).  
+Otherwise **you have a vulnerability**, as the values that you didn't want to change could be changed by hacking the URL.
+
 ## Notes
 1. If the entity class has any methods that return `void` or `IStatusGeneric` then it will look at these to do the update. Otherwise it tries to use AutoMapper.
 2. If there are methods in the entity it will try to match the DTOs name, (minus a 
