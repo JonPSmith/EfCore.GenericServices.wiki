@@ -50,7 +50,7 @@ The DTO above would only update the `PublishedOn` property in the `Book` entity.
 properties that are null or have the `ReadOnly(true)` attribute.*
 - *If working with DDD-styled entities then the `ReadOnly(true)` attribute removes the property from matching
 to a parameter in a access method, which improves the likelyhood of a good match
-(NOTE: in DDD-styled create/update any primary key properties are automatically set as ReadOnly(true)).*
+(NOTE: in DDD-styled create/update any primary key properties are also set as ReadOnly(true)).*
 
 ## `PerDtoConfig<TDto, TEntity>` - optional configuration for a specific DTO
 You can create a configuration file for a specific DTO by creating a class that inherits 
