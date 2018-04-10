@@ -70,6 +70,7 @@ public class Order
 }
 ```
 There are some advantages over standard-styled entity classes:
+* **The DDD-style controls access**. There is no possibility of changing a property by accident. Each change is done by a named method or constructor with defined parameters.
 * **The DDD-style is DRY (don’t repeat yourself)**. You might need to create a Book instance in a few places. By putting all the code in the Book’s constructor then you don’t have to repeat it in different places.
 * **The DDD-style hides complex entity rules**. For instance the creating of an entity might require
 certain properties to not be null, and set in a specific way. This can be hidden inside the entity class.
