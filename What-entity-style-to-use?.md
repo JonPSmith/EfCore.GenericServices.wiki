@@ -10,6 +10,7 @@ of a set of *aggregate* entity types (read
 [Creating Domain-Driven Design entity classes with Entity Framework Core](https://www.thereformedprogrammer.net/creating-domain-driven-design-entity-classes-with-entity-framework-core/) first.**
 
 ## Which style of entity class should I use?
+### Standard-styled entity classes
 The simplest, and most known style, is **standard-style**. This has a public, parameterless constructor
 and all the properties have public setters. Here is an example
 ```csharp
@@ -31,7 +32,7 @@ The down side is you MUST be careful to add `[ReadOnly(true)]` attributes to and
 properties that are read, but should not be written back to the database
 *(see [DTO - ReadOnly attribute](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#readonlytrue---tells-genericservices-which-properties-are-only-for-read-not-write) for more on this)*.
 
-----
+### DDD-styled entity classes
 The **DDD-styled** entity classes are a bit more complicated, with any create or update 
 done via methods/constructors inside the entity class. Here is an example
 ```csharp
