@@ -78,6 +78,8 @@ See the comments in the code on these two classes.
 - [PerDtoConfig.Generic.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Configuration/PerDtoConfig.Generic.cs) - Alter AutoMapper mappings (Read and Write)
 - [PerDtoConfig.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Configuration/PerDtoConfig.cs) - Define DDD-styled create/update methods and validation.
 
+**NOTE:** The `PerDtoConfig` MUST be in the same assembly/project as the DTO it configures.
+
 
 
 
