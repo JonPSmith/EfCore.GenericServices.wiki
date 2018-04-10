@@ -4,7 +4,7 @@ The RazorAppPage application contains two examples of the use of the `CreateAndS
 - [Pages/Authors/Create](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Create.cshtml.cs) - creates a standard-styled `Author` entity using the AutoMapper Save mapping.
 
 ## Notes
-1. GenericServices first tries to find any constructors or static methods to create the entity, otherwise it tries to use AutoMapper.
+1. GenericServices has any constructors or static methods it will try to find one that fits. Otherwise it tries to use AutoMapper.
 2. You can state exactly what type/name of method/ctor/AutoMapper you want to use, by providing a second parameter to the command, e.g. `_service.CreateAndSave(Data, "ctor")`. This is useful if there are multiple methods that will match the DTO non-read-only properties. The options for the second parameter are:
    - **ctor** - any constructor
    - **ctor(n)** - a constructor with n parameters, e.g. "ctor(4)"
