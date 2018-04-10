@@ -15,11 +15,14 @@ The RazorAppPage application contains multiple examples of the use of the `Updat
 ## Notes
 1. If the entity class has any methods that return `void` or `IStatusGeneric` then it will look at these to do the update. Otherwise it tries to use AutoMapper.
 2. If there are methods in the entity it will try to match the DTOs name, (minus a 
-[set of possible DTO endings](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Internal/Decoders/DecodedDto.cs#L197)) with a method. If there is a match it will set this as the default one to use.
-3. You can state exactly what type/name of method/AutoMapper you want to use, by providing a second parameter to the command, e.g. `_service.UpdateAndSave(Data, "RemovePromotion")`. This is useful if there are multiple methods that will match the DTO non-read-only properties. The options for the second parameter are:
+[set of possible DTO endings](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Internal/Decoders/DecodedDto.cs#L197)) with a method. If there is a match it will set this as the default method to use.
+3. You can state exactly what type/name of method/AutoMapper you want to use, by providing a second parameter to the command, e.g. `_service.UpdateAndSave(Data, "UpdatePublishedOn")`. This is useful if there are multiple methods that will match the DTO non-read-only properties. The options for the second parameter are:
    - **methodName** - use a specific named static method, e.g. "AddPromotion"
    - **methodName(n)** - use a specific named static method with n parameters, e.g. "AddPromotion(3)"
    - **AutoMapper** - use AutoMapper's save mapping to copy the DTO into the entity
-4. For methods with no parameters, e.g. "RemovePromotion", you must define the method name either in the second parameter of the call, or by providing a PerDtoConfig to the DTO with the `UpdateMethod` overriden with the name.
+4. For methods with no parameters, e.g. "RemovePromotion", you must define the method name either by
+   - Creating a DTO name that will select the method (see note 2)
+   - Providing a second parameter of the call, e.g. `_service.UpdateAndSave(Data, "RemovePromotion")`
+   - or by providing a PerDtoConfig to the DTO with the `UpdateMethod` overriden with the name.
 
 
