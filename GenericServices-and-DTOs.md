@@ -1,18 +1,81 @@
 GenericServices makes heavy use of DTOs (Data Transfer Objects, also known as ViewModels). 
-Let me give you an example of why you would want to use a DTO, and then I can describe
-how to set them up for GenericServices to use.
+This page gives an overview of how to set up DTOs and how GenericServices uses them.
 
-## The problem that DTOs solve
-I my example application I can add a price promotion to a book. 
-Here is the screen that an admin person is using to add a new promotion to the book "J2EE FrontEnd Technologies".
-*The words in red have been input by the admin person.*
+## The format of a GenericServices' DTO
+There are three parts to a DTO for it to work with GenericServices. 
 
-![Add promotion screen](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Images/Add-promotion-screenshot-small.gif)
+### `ILineToEntity<TEntity>` - tells GenericServices what entity the DTO links to
+GenericServices needs to know what EF Core database entity class the DTO is linked to.
+You provide that information by adding the `ILineToEntity<TEntity>` interface to your DTO 
+(*the interface is empty, i.e. you don't have to implement anything extra -
+its just the `TEntity` info that GenericServices needs*).
+There MUST be a `ILineToEntity<TEntity>` on every DTO.
+Here is a simplified example:
+```csharp
+ public class SimpleDto : ILinkToEntity<Book>
+ {
+     public int BookId { get; set; }
+     public string Title { get; set; }            
+     public DateTime PublishedOn { get; set; }
+ }
+```
+The `ILinkToEntity<Book>` says that the `SimpleDto` is linked to the `Book` entity.
+This means on read it will use AutoMapper to build a Select query on the `DbSet<Book>` property
+to extract the `BookId`, `Title` and `PublishedOn` values and put them in the DTO.
+Similarly, on a create/update it will use the `BookId` to set the row to update and will use the
+value of the properties to update the `Book` entity.
 
-This form contains a subset of all the properties in the book, and in some cases could contain information from 
-other entities. For instance I might have shown the author(s) of the book. 
+### `[ReadOnly(true)]` - tells GenericServices which properties are only for read, not write
+When using a DTO for create/update you sometimes need read, but not write a property.
+For instance, in the example application I want to show the title of the book that the user is going 
+to update so that they can confirm its the right one. but I don't want the title updated.
+GenericServices looks for the `[ReadOnly(true)]` attribute on on a property, and if present (and true)
+it will not use that property in a create/update. Here is an example for updating the publication date of a book
+```csharp
+public class ChangePubDateDto : ILinkToEntity<Book>
+{
+    [ReadOnly(true)]
+    public int BookId { get; set; }
 
-Typically this sort of selected 
+    [ReadOnly(true)]
+    public string Title { get; set; }
+              
+    public DateTime PublishedOn { get; set; }
+}
+```
+The DTO above would only update the `PublishedOn` property in the `Book` entity.  
+*Advanced notes: If working with standard-styled entities then the AutoMapper save mapping has a rule to exclude 
+properties that are null or have the `ReadOnly(true)` attribute. 
+If working with DDD-styled entities then the `ReadOnly(true)` attribute removes the property from matching
+to a parameter in a access method 
+(NOTE: in DDD-styled create/update any primary key properties are automatically set as ReadOnly(true)).*
+
+## `PerDtoConfig<TDto, TEntity>` - optional configuration for a specific DTO
+You can create a configuration file for a specific DTO by creating a class that inherits 
+from the abstract class, `PerDtoConfig<TDto, TEntity>`. This allows you to change various things,
+like the AutoMapper mappings (Read and Write), plus some other features.
+Here is an example which alters the AutoMapper Read mapping (used in example application).
+```csharp
+class BookListDtoConfig : PerDtoConfig<BookListDto, Book>
+{
+    public override Action<IMappingExpression<Book, BookListDto>> AlterReadMapping
+    {
+        get
+        {
+            return cfg => cfg
+                .ForMember(x => x.ReviewsCount, x => x.MapFrom(book => book.Reviews.Count()))
+                .ForMember(x => x.AuthorsOrdered, y => y.MapFrom(p => string.Join(", ",
+                    p.AuthorsLink.OrderBy(q => q.Order).Select(q => q.Author.Name).ToList())))
+                .ForMember(x => x.ReviewsAverageVotes,
+                    x => x.MapFrom(p => p.Reviews.Select(y => (double?)y.NumStars).Average()));
+        }
+    }
+}
+``` 
+See the comments in the code on these two classes.
+- [PerDtoConfig.Generic.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Configuration/PerDtoConfig.Generic.cs) - Alter AutoMapper mappings (Read and Write)
+- [PerDtoConfig.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Configuration/PerDtoConfig.cs) - Define DDD-styled create/update methods and validation.
+
 
 
 
