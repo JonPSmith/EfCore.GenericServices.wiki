@@ -9,7 +9,8 @@ There are two versions of this command, both of which can handle a entity class 
 - `ReadSingle<T>(Expression<Func<T, bool>> whereExpression)`, which uses a LINQ expression to find an single instance.
 
 Both of these return a status error saying "Sorry, I could not find the {class name or description} you were looking for" if no entry was found. The whereExpression version will throw an exception if more than one instance is found.
-If you ask for an entity class then will return a `tracked` entity, i.e. you can alter the instance returned and call EF Core's SaveChanges method to update it.
+
+If you ask for an entity class then will return a `tracked` entity, i.e. you can alter the instance returned and call EF Core's SaveChanges method to update that entity.
 
 Typically in web/mobile applications the is `ReadSingle<T>` methods are used to show the user a page that contains, which is why they support projection to a DTO. The DTO can contain.
 1. Read-only information - used for the user to confirm that this is the correct item to update/delete.
@@ -22,7 +23,7 @@ how the Read-only information should be marked with the `[ReadOnly(true)]` attri
 page some of the information will be missing.** See all the update RazorPageApp examples, where I do that.**
 
 ## `ReadManyNoTracked<T>()`
-This is the method you will use to list things. It returns an `IQueryable<T>`, which you can then filter, page etc. - see [Home/Index/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/Index.cshtml.cs) for a implementation that adds sorting, filtering and paging on the result of a `ReadManyNoTracked<BookListDto>()` call.
+This is the method you will use to list things. It returns an `IQueryable<T>`, which you can then filter, page etc. - see [Home/Index/Index.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/Index.cshtml.cs) for a implementation that adds sorting, filtering and paging on the result of a `ReadManyNoTracked<BookListDto>()` call. As the name says - its not tracked, so its read-only.
 
 If you provide `ReadManyNoTracked<T>()` with a GenericServices DTO it will use AutoMapper to create a LINQ Select query. 
 
