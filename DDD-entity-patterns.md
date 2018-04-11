@@ -25,7 +25,22 @@ The updates should be done by:
 
 ## What does GenericServices expect in a DDD-styled entity?
 When GenericServices calls a method to DDD-styled entity class it will have only loaded that entity class. 
-This means if your method needs some other part of the relationship then it must load it. You are allowed to
-have the `DbContext` as one of the parameters in your method call (either the 
+This means if your method needs some other part of the relationship then it must load itself. 
+You are allowed to have the `DbContext` as one of the parameters in your method call (either your actual
+DbContext or the generic `DbContext` class). 
+
+You can standard constructors and update methods that return void, but if you want to return a `IStatusGeneric`, then you can. This allows you to return errors, or a success Message. The rules are:
+- For update methods they can return `IStatusGeneric`. This status result is combined into the `CrudServices`' status.
+- For static methods used to create an entity instance it must return the type `IStatusGeneric<TEntity>`. 
+Again, the status result is combined into the `CrudServices`' status, and the primary key(s) are copied back into the
+DTOs primary key(s) properties (in case you need them). 
+
+## Finally
+You can find more about the pattern I use by looked in at the 
+[Summarising the DDD-style](https://www.thereformedprogrammer.net/creating-domain-driven-design-entity-classes-with-entity-framework-core/#summarising-the-ddd-style-i-have-developed-in-this-article) in my article and studying the 
+entity classes in the [DataLayer/EfClasses](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer/EfClasses) directory.
+
+Note that some of the entities are Read-Only, i.e. they can only be created/updated via the root entity class.
+
 
 
