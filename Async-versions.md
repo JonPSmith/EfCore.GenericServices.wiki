@@ -1,4 +1,4 @@
-Must of the examples use synchronous methods, but there is an `ICrudServicesAsync` which contains async versions of all of the commands. 
+Most of the examples use synchronous methods, but there is an `ICrudServicesAsync` which contains async versions of all of the commands. 
 
 ## NOTES:
 
