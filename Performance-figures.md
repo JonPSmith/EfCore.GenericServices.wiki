@@ -1,4 +1,4 @@
-In the GitHub repo is a project/assembly called [Benchmarking](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/Benchmarking) which uses the excellent [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet) library to check handcoded version against the same feature run by GenericServices. This page contains the timings/
+In the GitHub repo is a project/assembly called [Benchmarking](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/Benchmarking) which uses the excellent [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet) library to check handcoded version against the same feature run by GenericServices. This page contains the timings taken in April 2018 (first release).
 
 I used the fastest database I could find, which turned out to be SQLite in-memory database, so that the database part was minimised. 
 
