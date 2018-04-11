@@ -12,7 +12,7 @@
 * [[Unit testing your code]]
 * [[Performance figures]]
 
-#### "How to" section**
+#### "How to" section
 * Example CRUD
   - [[Create]]
   - [[Read]]
