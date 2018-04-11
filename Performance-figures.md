@@ -5,7 +5,7 @@ I used the fastest database I could find, which turned out to be SQLite in-memor
 The first example is for the simplest possible update – in this case I update the publication date of a book. I opened up the Book's `PublishedOn` property, and I update it via AutoMapper as well as via a DDD-styled update method. Here are the results
 
 | **Method** | **Mean** (us) | **Error** (us) | **StdDev** (us) |
-| --- | --- | --- | --- |
+| --- | ---:| ---:| ---:|
 | HandCoded, PropetyUpdate   | 530.9 | 4.003 | 3.343 |
 | GenericService, AutoMapper   | 551.4 | 5.624 | 5.261 |
 |   | 4% |   |   |
@@ -18,7 +18,7 @@ This is about the fastest database update I could find, and the difference betwe
 The second example is a more complex update, where it adds a new Review entity to the Book. This takes a little longer inside EF Core and the database provider.
 
 | **Method** | **Mean** (us) | **Error** (us) | **StdDev** (us) |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | HandCoded, MethodCall   | 773.8 | 8.882 | 7.874 |
 | GenericServices, MethodCall   | 800.7 | 11.262 | 7.874 |
 |   | 3% |   |   |
@@ -28,7 +28,7 @@ This shows that the difference is still about 25 us, but because the database ac
 Finally, I do a complex Projection of 100 Book&#39;s to provide the display of the user. This is using AutoMapper via GenericServices (the hand-coded version is a LINQ Select method with hand-coded mappings).
 
 | **Method** | **Mean** (ms) | **Error** (ms) | **StdDev** (ms) |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | HandCoded   | 11.35 | 0.2433 | 0.4970 |
 | GenericServices   | 11.23 | 0.0838 | 0.0784 |
 |   | -1% |   |   |
