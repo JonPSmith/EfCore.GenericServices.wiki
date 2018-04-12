@@ -19,6 +19,6 @@ that code to best work with GenericServices - such as the possible styles of the
 The **"How to" section** is a kind of reference section on how to setup and use GenericServices' features. 
 Go here if you want to find out the parameters/settings for each of the commands.
 
-
+Happy coding!
 
 
