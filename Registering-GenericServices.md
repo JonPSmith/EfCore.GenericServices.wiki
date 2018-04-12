@@ -12,7 +12,7 @@ you need to register it in the `ConfigureService` method in the `Startup.cs` cla
 
 The simplest approach, which assumes you have one application's DbContext, can be done
 with one extension method called `GenericServicesSimpleSetup<TContext>`. You can see how I did 
-this my the [RazorPageApp here](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Startup.cs#L50), but I have repeated the code below.
+this my the [RazorPageApp here](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Startup.cs#L45), but I have repeated the code below.
 ```csharp
 services.GenericServicesSimpleSetup<EfCoreContext>(
    Assembly.GetAssembly(typeof(BookListDto)));
