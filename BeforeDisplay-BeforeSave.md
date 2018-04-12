@@ -9,7 +9,7 @@ To allow you to do this the CrudServices provides you with an instance of the Db
 into the CrudServices instance. This means you can write your own database code. 
 
 *NOTE: you don't have to use my names or my style, but you will need something to handle the type of
-problem I describe. My pattern shows how you would do it.*
+problem I describe. My pattern shows how you could do it.*
 
 ## Example of the BeforeDisplay/BeforeSave in action
 The creation of a book needs a list of `Author` entities for the book. This isn't something that the razor page
@@ -22,4 +22,4 @@ You can see the `BeforeDisplay` and `BeforeSave` methods in the [CreateBookDto](
 See how these methods are used in the 
 [Home/Create.cshtmnl.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/Create.cshtml.cs) PageModel uses these methods.
 - The `BeforeDisplay` has to be called in the `OnGet` handler, but also in the `OnPost` method when there are errors and the page needed to be redisplayed.
-- The `BeforeSave` method is called just before the `CreateAndSave` method is called.
+- The `BeforeSave` method should be called just before the `CreateAndSave` method is called.
