@@ -1,9 +1,10 @@
 This page tells you how to set up GenericServices in your application.
 The steps are:
-- Install the EfCore.GenericServices NuGet library in the main application so that
+- Install the [EfCore.GenericServices NuGet library](https://www.nuget.org/packages/EfCore.GenericServices/) 
+in the main application so that
    - You can register it with .NET Core dependency injection (DI) service, and...
    - ... you can use `ICrudServices` in your front-end code.
-- Install the EfCore.GenericServices library in the project/assembly where your DTOs are,
+- Install the same EfCore.GenericServices library in the project/assembly where your DTOs are,
 so that you can apply the `ILinkToEntity<TEntity>` interface to mark the DTOs.
 
 ## Registering GenericServices with DI in ASP.NET Core
@@ -36,8 +37,10 @@ services.ConfigureGenericServicesEntities(typeof(BookDbContext), typeof(OrderDbC
 I describe this in the [[GenericServices and DTOs]] page.
 
 ## Optional `CopyErrorsToModelState` extension method
-I have an extension method called `CopyErrorsToModelState`, which converts the GenericServices' `IStatusGeneric`
-into errors in the ASP.NET Core `ModelState`. All the example razor pages uses this - here is an example
+There is a NuGet library called [EfCore.GenericServices.AspNetCore](https://www.nuget.org/packages/EfCore.GenericServices.AspNetCore/)
+which contains an extension method called `CopyErrorsToModelState`, which converts the 
+GenericServices' `IStatusGeneric` into errors in the ASP.NET Core `ModelState`. 
+All the example razor pages uses this - here is an example
 ```csharp
 public void OnGet(int id)
 {
