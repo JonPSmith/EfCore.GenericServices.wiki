@@ -34,7 +34,12 @@ services.ConfigureGenericServicesEntities(typeof(BookDbContext), typeof(OrderDbC
 ```
 
 ## Setting up your DTOs
-I describe this in the [[GenericServices and DTOs]] page.
+I describe this in the [[GenericServices and DTOs]] page. Basically the DTO needs the empty interface 
+`ILinkToEntity<TEntity>` added it so that GenericServices can find it, and work out what entity class 
+it is linked to. The other thing I recommend you do is add a `[ReadOnly(true)]` attribute to all the
+properties in the DTO that you DON'T want copied back into the entity class - that is a security feature
+to stop the wrong properties being updated (DDD-styled entity classes are safe without these, but it helps 
+GenerricServices in finding the right method to call).
 
 ## Optional `CopyErrorsToModelState` extension method
 There is a NuGet library called **[EfCore.GenericServices.AspNetCore](https://www.nuget.org/packages/EfCore.GenericServices.AspNetCore/)**
