@@ -57,10 +57,11 @@ public void OnGet(int id)
     if (!_service.IsValid)
     {
        //This will copy any errors to the ModelState
-       //if any of the errors have a property name that matches the Data class
-       //then adds that name to error message will appear next to the input field
+       //if any of the errors have a property name that matches a Data class's 
+       //property name then the method marks the error with that name so that 
+       //the error message will appear next to the input field.
        //NOTE: For razor pages you need to prefix the property name with the name 
-       //of the PageModel property, which is provided as the third param
+       //of the PageModel property, which you can do via the optional third param
         _service.CopyErrorsToModelState(ModelState, Data, nameof(Data));
     }
 }
