@@ -13,7 +13,7 @@
 * [[Performance figures]]
 
 #### "How to" section
-* [[Registering GenericServices]]
+* [[Installing GenericServices]]
 * Example CRUD
   - [[Create]]
   - [[Read]]
