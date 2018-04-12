@@ -42,12 +42,15 @@ into errors in the ASP.NET Core `ModelState`. All the example razor pages uses t
 public void OnGet(int id)
 {
     Data = _service.ReadSingle<AddReviewDto>(id);
-    //The service will have an error (i.e. _service.IsValid is false) if there is no entity with that id
+    //The service will have an error (i.e. _service.IsValid is false) 
+    //if there is no entity with that id
     if (!_service.IsValid)
     {
-       //This will copy any errors to the ModelState and if any of the errors have a property
-       //in the Data class then it will add "Data.<PropertyName>" as the property, so that the
-       //error message will appear next to the input field
+       //This will copy any errors to the ModelState
+       //if any of the errors have a property name that matches the Data class
+       //then adds that name to error message will appear next to the input field
+       //NOTE: For razor pages you need to prefix the property name with the name 
+       //of the PageModel property, which is provided as the third param
         _service.CopyErrorsToModelState(ModelState, Data, nameof(Data));
     }
 }
