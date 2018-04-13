@@ -3,6 +3,9 @@ information you need. I have produced a couple of extension methods to allow you
 set up the system and return a `UnitTestData` instance that contains the `IWrappedAutoMapperConfig` 
 instance you need to create an instance of the `CrudServices` or `CrudServicesAsync`.
 
+*NOTE: This would also be useful in serverless applications where you only want to register one or maybe two
+DTOs.*
+
 There are plenty of unit tests [to look at](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/Tests/UnitTests/GenericServicesPublic), but here is a simple unit test using the `UnitTestSetup` extension method.
 ```csharp
 [Fact]
