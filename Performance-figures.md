@@ -13,7 +13,7 @@ The first example is for the simplest possible update – in this case I update 
 | GenericServices, MethodCall   | 555.7 | 5.828 | 5.451 |
 |   | 5% |   |   |
 
-This is about the fastest database update I could find, and the difference between hand-coded and GenericServices&#39; versions were only 20 to 25 us (us = 1/1000,000 second), which equates to 5% slower. Note also that calling a method is just as fast as setting the property (GenericServices builds and caches LINQ expressions to call the methods, which are very fast).
+This is about the fastest database update I could find, and the difference between hand-coded and GenericServices&#39; versions were only 20 to 25 us (us = 1/1,000,000 second), which equates to 5% slower. Note also that calling a method is just as fast as setting the property (GenericServices builds and caches LINQ expressions to call the methods, which are very fast).
 
 The second example is a more complex update, where it adds a new Review entity to the Book. This takes a little longer inside EF Core and the database provider.
 
