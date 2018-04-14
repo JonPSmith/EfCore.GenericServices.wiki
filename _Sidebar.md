@@ -5,7 +5,7 @@
   - [Source code](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer)
 
 #### Introduction/Overview
-* [GenericServices Article]
+* [GenericServices Article](https://www.thereformedprogrammer.net/genericservices-a-library-to-provide-crud-front-end-services-from-a-ef-core-database/)
 * [[What entity style to use?]]
 * [[GenericServices and DTOs]]
 * [[DDD entity patterns]]
