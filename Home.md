@@ -2,7 +2,8 @@
 
 If you are new to EfCore.GenericServices then make sure to have had a look at the
 [Readme file](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/README.md)
-which gives an overview of the library. You might also want to look at the longer article (??? not yet released).
+which gives an overview of the library. You might also want to look at the longer 
+[introductory article](https://www.thereformedprogrammer.net/genericservices-a-library-to-provide-crud-front-end-services-from-a-ef-core-database/).
 
 The Wiki contains the documentation for the EfCore.GenericServices library (referred to as GenericServices in the docs) - see the RHS sidebar. But if you are like me you like to see the code in action, then you are in luck. This repo contains:
 - An example ASP.NET Core Razor Page application called 
