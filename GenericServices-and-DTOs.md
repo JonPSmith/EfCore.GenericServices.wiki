@@ -98,8 +98,8 @@ public class AuthorNestedV1Dto : ILinkToEntity<BookAuthor>
     public string AuthorName { get; set; }
 }
 ```
-This works, and allows you to capture the Author's names and the Order number needed to show the author's names in the correct order.
+This works, and allows you to capture the Author's name and the Order number needed to show the author's names in the correct order.
 
-*NOTE: see unit test [TestNestedDtos](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedDtos.cs) for examples of this and a second case where a `PerDtoConfig` is needed on the nested DTO.*
+*NOTE: see unit test [TestNestedDtos](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedDtos.cs) for examples of this, and a second case where a `PerDtoConfig` is needed on the nested DTO.*
 
 
