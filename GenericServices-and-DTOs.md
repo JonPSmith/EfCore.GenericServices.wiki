@@ -80,6 +80,26 @@ See the comments in the code on these two classes.
 
 **NOTE:** The `PerDtoConfig` MUST be in the same assembly/project as the DTO it configures.
 
+## Nested Dtos
+Sometimes you might want a Dto within a Dto. The example below shows a DTO with a nested DTO called `AuthorNestedV1Dto` inside it.
+```c#
+public class BookListNestedV1Dto : ILinkToEntity<Book>
+{
+    public int BookId { get; set; }
+    public string Title { get; set; }
+    public ICollection<AuthorNestedV1Dto> AuthorsLink { get; set; }
+}
+```
+And the `AuthorNestedV1Dto` looks like this
+```c#
+public class AuthorNestedV1Dto : ILinkToEntity<BookAuthor>
+{
+    public byte Order { get; set; }
+    public string AuthorName { get; set; }
+}
+```
+This works, and allows you to capture the Author's names and the Order number needed to show the author's names in the correct order.
 
+*NOTE: see unit test [TestNestedDtos](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedDtos.cs) for examples of this and a second case where a `PerDtoConfig` is needed on the nested DTO.*
 
 
