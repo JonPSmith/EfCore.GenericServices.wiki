@@ -39,7 +39,7 @@ utData.AddSingleDto<BookTitleAndCount>();
 //... etc.
 ```
 
-You should be aware that I use static `ConcurrentDictionary`s to cache many things. So, if a test works when you run all the tests, but fails if you run the test on its own, then it is most likely because you have set up the correct DTO/DbContext for the test.
+You should be aware that I use static `ConcurrentDictionary`s to cache many things. So, if a test works when you run all the tests, but fails if you run the test on its own, then it is most likely because you have not set up the correct DTO/DbContext in the test that fails on its own.
 
 
 *NOTE: I also would point you to my [EfCore.TestSupport](https://github.com/JonPSmith/EfCore.TestSupport) library
