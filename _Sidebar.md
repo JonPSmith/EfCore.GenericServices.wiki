@@ -14,6 +14,7 @@
 
 #### "How to" section
 * [[Installing GenericServices]]
+* [[Configuration options]]
 * Example CRUD
   - [[Create]]
   - [[Read]]
