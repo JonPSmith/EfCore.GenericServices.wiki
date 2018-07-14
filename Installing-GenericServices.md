@@ -18,6 +18,15 @@ this my the [RazorPageApp here](https://github.com/JonPSmith/EfCore.GenericServi
 services.GenericServicesSimpleSetup<EfCoreContext>(
    Assembly.GetAssembly(typeof(BookListDto)));
 ```
+or, if you want to provide some configration then it looks like this
+```csharp
+services.GenericServicesSimpleSetup<DevDbContext>(new GenericServicesConfig
+    {
+        DtoAccessValidateOnSave = true,     //we use  Dto access for Create/Update
+        DirectAccessValidateOnSave = true,  //And direct access for Delete
+        SaveChangesExceptionHandler = GenericServiceErrorHandler.SaveChangesExceptionHandler
+}, Assembly.GetAssembly(typeof(BookListDto)));
+```
 The key parts are:
 1. You must provide the type of your application's DbContext, and that context must have already been 
 registered with DI. GenericServices will register all the entity classes and also register your 
