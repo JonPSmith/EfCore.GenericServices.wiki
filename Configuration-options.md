@@ -25,3 +25,6 @@ are called within the `SaveChangedWithValidation` (and Async) method. You method
 status message if it successfully handled a `DbUpdateConcurrencyException`.
 2. null if it didn't recognise the error and couldn't handle it. In that case the code will rethrow the exception
 and it will bubble up to the top.
+
+## Name matching
+The name matcher is used to match the properties in a DTO with the property names in your DDD-styled entity access methods. The [default name matcher](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Configuration/DefaultNameMatcher.cs) matches camel and Pascal-case words by simple string matching. If you want a different matching scheme you can write your own, using the `DefaultNameMatcher` as a template.
