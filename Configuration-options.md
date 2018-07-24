@@ -1,8 +1,8 @@
 # Configuration options
 
-There are two main parts of the `GenericServicesConfig` class. They are a) validation b) name matching.
+There are four main parts of the `GenericServicesConfig` class. 
 
-## Validation
+## 1. Validation
 
 **NOTE: By validation I mean using the `Validator.TryValidateObject` method on every entity being written
 to the database.**
@@ -15,6 +15,8 @@ You have two ways to turn on validation when GenericServices calls `SaveChanges`
 ### `GenericServicesConfig.DirectAccessValidateOnSave`
 If set to true then any Create/Update/Delete that is given an entity classes will validate that entity class on save. It will also call the `SaveChangesExceptionHandler` (see below) if an exception occurs. This is the ONLY way to turn on validation for direct-access writes
 
+## 2. SQL error handling
+
 ### `GenericServicesConfig.DtoAccessValidateOnSave`
 If set to true then any Create/Update/Delete calls with DTOs will include a validation of the data on save. It will also call the `SaveChangesExceptionHandler` (see below) if an exception occurs. You can use [`PerDtoConfig<TDto, TEntity`](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#perdtoconfigtdto-tentity---optional-configuration-for-a-specific-dto) to only set validation for a single DTO/entity. The `PerDtoConfig` setting takes precedence, and can force validation on or off.
 
@@ -25,5 +27,13 @@ are called within the `SaveChangedWithValidation` (and Async) method. You method
 status message) if it successfully handled the exception.
 2. Returns null if it didn't recognise the exception/error and couldn't handle it. In that case the code will rethrow the exception and it will bubble up to the top.
 
-## Name matching
+## 3. ReadSingle and nulls
+
+Whether returning a null from a `ReadSingle`/`ReadSingleAsync` is an error or not depends on what you are doing. For instance, when working with html/razor you most likely want to tell the user that was an error. But with Web API it's not an error - you just return `NotFound` (HTTP 404). 
+
+### `GenericServicesConfig.NoErrorOnReadSingleNull` 
+
+You can control whether the read of null is an error via the `NoErrorOnReadSingleNull` property in the config. By default it adds an error, but if set to `true` it will not add an erro, but it will set the `Message` to "The <Class Name> was not found."
+
+## 4. Name matching
 The name matcher is used to match the properties in a DTO with the property names in your DDD-styled entity access methods. The [default name matcher](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Configuration/DefaultNameMatcher.cs) matches camel and Pascal-case words by simple string matching. If you want a different matching scheme you can write your own, using the `DefaultNameMatcher` as a template.
