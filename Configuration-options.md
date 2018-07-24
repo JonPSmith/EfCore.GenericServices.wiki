@@ -33,7 +33,7 @@ Whether returning a null from a `ReadSingle`/`ReadSingleAsync` is an error or no
 
 ### `GenericServicesConfig.NoErrorOnReadSingleNull` 
 
-You can control whether the read of null is an error via the `NoErrorOnReadSingleNull` property in the config. By default it adds an error, but if set to `true` it will not add an erro, but it will set the `Message` to "The <Class Name> was not found."
+You can control whether the read of null is an error via the `NoErrorOnReadSingleNull` property in the config. By default it adds an error, but if set to `true` it will not add an error, but it will set the `Message` to "The \<Class Name\> was not found."
 
 ## 4. Name matching
 The name matcher is used to match the properties in a DTO with the property names in your DDD-styled entity access methods. The [default name matcher](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Configuration/DefaultNameMatcher.cs) matches camel and Pascal-case words by simple string matching. If you want a different matching scheme you can write your own, using the `DefaultNameMatcher` as a template.
