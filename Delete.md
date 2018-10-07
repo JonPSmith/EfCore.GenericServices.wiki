@@ -21,3 +21,7 @@ You can also set a more useful success Message is you want to (I did this in the
 [Authors/Delete.cshtml.cs](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Delete.cshtml.cs#L43-L55) version.
 3. If your function returns a status where `IsValid` is true then the found entity will be deleted.
 
+### WARNING: `DeleteAndSave` and `DeleteWithActionAndSave` turn off query filters 
+The two delete methods use a the query includes `IgnoreQueryFilter` at the start of the query to find entity to be deleted (see [Microsoft docs on query filters](https://docs.microsoft.com/en-us/ef/core/querying/filters)). This is done so that if you have soft deleted an item you can still delete it. 
+
+The danger is if you are using query filters for multi-tenant use, which means you could inadvertently (or maliciously)  delete an entity in another multi-tenant system. In multi-tenant systems I advise using the `DeleteWithActionAndSave` and adding a check that the multi-tenant filter value is the same as the current tenant.
