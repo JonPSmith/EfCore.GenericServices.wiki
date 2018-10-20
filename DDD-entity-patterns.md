@@ -23,6 +23,21 @@ The updates should be done by:
 1. The [Order](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Order.cs) entity class.
 2. The [Book](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Book.cs) entity class. *Note: I have made one property. `PublishedOn`, have a public setter so that I can compare the performance of an AutoMapper update and a DDD-Styled update.*
 
+## How GenericServices matches a DTO to a DDD method
+The process that GenericServices goes through to match a DTO to a DDD constructor, static factory or update method is listed below. Note that the` CreateAndSave` method have an optional property called `ctorOrStaticMethodName`, and the `UdateAndSave` method has a property called `methodName` that can force the selection of the ctor/factory/method to call. This is referred to in the list below as "selectorString"
+1. If the entity has any appropriate ctor/factory/method than can be called (and the update `methodName` isn't "AutoMapper") then it will first look there for matches.
+2. If the "selectorString" is set, then I will use this to pick the ctor/factory/method. The possible matches are:
+  - "AutoMapper" - use AutoMapper to update the properties
+  - "ctor" - use a ctor
+  - "ctor(2)" - use a ctor with 2 parameters
+  - "methodName" - use `methodName` (static method if create, method in entity class if update).
+  - "methodName(2)" - same as last item, but with given number of parameters
+3. If still not defined that it takes the DTO class name, removes "Dto", "VM", or "ViewModel" (case insensitive) and tries to find a entity method (update) or entity static factory (create). If it does it assumes this the the match.
+4. If none of these match then it looks at all the ctors/static factor (Create) or methods (update) and matches them by parameters.
+5. If there are no matches, or there are more than one match it will give you an error message. 
+
+NOTE: You will also get an error message if steps 2 or 3 selects a ctor/method and then the parameters don't match.
+
 ## What does GenericServices expect in a DDD-styled entity?
 When GenericServices calls a method to DDD-styled entity class it will have only loaded that entity class. 
 This means if your method needs some other part of the relationship then it must load itself. 
