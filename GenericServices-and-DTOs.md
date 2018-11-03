@@ -81,7 +81,12 @@ See the comments in the code on these two classes.
 **NOTE:** The `PerDtoConfig` MUST be in the same assembly/project as the DTO it configures.
 
 ## Nested Dtos
-Sometimes you might want a Dto within a Dto. The example below shows a DTO with a nested DTO called `AuthorNestedV1Dto` inside it.
+Sometimes you might want a Dto within a Dto - this is known as nested DTOs.
+There are two sorts
+
+### Read - `ReadManyNoTracked` and `GetSingle`
+Nesting DTOs in reads is fairly standard and works without any extra configration.
+The example below shows a DTO with a nested DTO called `AuthorNestedV1Dto` inside it.
 ```c#
 public class BookListNestedV1Dto : ILinkToEntity<Book>
 {
@@ -100,6 +105,8 @@ public class AuthorNestedV1Dto : ILinkToEntity<BookAuthor>
 ```
 This works, and allows you to capture the Author's name and the Order number needed to show the author's names in the correct order.
 
-*NOTE: see unit test [TestNestedDtos](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedDtos.cs) for examples of this, and a second case where a `PerDtoConfig` is needed on the nested DTO.*
+*NOTE: see unit test [TestNestedDtos](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedDtos.cs) for examples of this, and a second example where I add a `PerDtoConfig` to set up a different mapping in the  nested DTO.*
 
+### Write - `CreateAndSave` and `UpdateAndSave`
+Write nested DTOs aren't that common. You can do them but it will require you to add a `PerDtoConfig` configuration class. The unit test [TestNestedInDtosIssue13](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedInDtosIssue13.cs) contains an example. The [`InContactAddressConfig`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/Configs/InContactAddressConfig.cs) is the configuration class that allows the nested DTO to be mapped to the relationship.
 
