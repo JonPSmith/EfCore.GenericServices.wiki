@@ -82,9 +82,9 @@ See the comments in the code on these two classes.
 
 ## Nested Dtos
 Sometimes you might want a Dto within a Dto - this is known as nested DTOs.
-There are two sorts
+There are two sorts:
 
-### Nested Read DTOs - used in `ReadManyNoTracked` and `GetSingle`
+### 1. Nested Read DTOs - used in `ReadManyNoTracked` and `GetSingle`
 Nesting DTOs in reads is fairly standard and works without any extra configration.
 The example below shows a DTO with a nested DTO called `AuthorNestedV1Dto` inside it.
 ```c#
@@ -107,6 +107,6 @@ This works, and allows you to capture the Author's name and the Order number nee
 
 *NOTE: see unit test [TestNestedDtos](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedDtos.cs) for examples of this, and a second example where I add a `PerDtoConfig` to set up a different mapping in the  nested DTO.*
 
-### Nested Save Dtos - used in `CreateAndSave` and `UpdateAndSave`
+### 2. Nested Save Dtos - used in `CreateAndSave` and `UpdateAndSave`
 Write nested DTOs aren't that common, and require a `PerDtoConfig` configuration class. The unit test [TestNestedInDtosIssue13](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/UnitTests/GenericServicesPublic/TestNestedInDtosIssue13.cs) contains an example. The [`InContactAddressConfig`](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/Tests/Configs/InContactAddressConfig.cs) is the configuration class that allows the nested DTO to be mapped to the relationship.
 
