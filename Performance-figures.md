@@ -29,9 +29,9 @@ Finally, I do a complex Projection of 100 Books to provide the display of the us
 
 | **Method** | **Mean** (ms) | **Error** (ms) | **StdDev** (ms) |
 | --- | ---: | ---: | ---: |
-| HandCoded   | 2.809 | 0.0171 | 0.0143 |
-| GenericServices   | 3.336 | 0.1430 | 0.4195 |
-|   | 19%+-3% |   |   |
+| HandCoded   | 2.817  | 0.0255 | 0.0199 |
+| GenericServices   | 2.839 | 0.0435 | 0.0364 |
+|   | 1%+-3% |   |   |
 
-GenericServices is slower by 19% (0.5ms). It could be because query requires a complex mapping and AutoMapper doesn't do quite as good job and the hand-codes mapping. A test of a much simpler read showed only a 3% (6 us) difference. 
+GenericServices and HandCoded come out about the same, within the error range.
 
