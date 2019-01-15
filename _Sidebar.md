@@ -20,5 +20,5 @@
   - [[Read]]
   - [[Update]]
   - [[Delete]]
-  - [[BeforeDisplay/ BeforeSave]]
+  - [[BeforeDisplay and BeforeSave]]
   - [[Async versions]]
