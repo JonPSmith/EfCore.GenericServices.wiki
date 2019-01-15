@@ -2,7 +2,10 @@ CrudServices has tow types of Read method, which are used in very different ways
 - The `ReadSingle<T>` versions are used in detailed display, and the initial stages of 
 update and delete 
 - The `ReadManyNoTracked<T>` is use when you want to produce a list.  
+- The `ProjectFromEntityToDto<TEntity,TDto>(preDtoLinqQuery)` allows you to alter the query before the DTO mapping.
 I will cover each one separately.
+
+**NOTE: In version 2.0.0 and above the Read methods support `DbQuery` types.**
 
 ## `ReadSingle<T>`
 There are two versions of this command, both of which can handle a entity class or a GenericServices' DTO (with its `ILinkToEntity<TEntity>` interface). They are:
@@ -29,7 +32,12 @@ This is the method you will use to list things. It returns an `IQueryable<T>`, w
 
 If you provide `ReadManyNoTracked<T>()` with a GenericServices DTO it will use AutoMapper to create a LINQ Select query. 
 
-## Configuring the AutoMapper Read mapping on DTOs
+## `ProjectFromEntityToDto<TEntity,TDto>(preDtoLinqQuery)`
+This method allows you to add a LINQ query on the entity type, i.e. before the mapping of the entity to a DTO. This allows you to do two things that the other methods don't allow.
+- You can filter on properties that aren't in the DTO version.
+- You can apply the method `.IgnoreQueryFilters()` to the entity to turn off any [Query Filter](https://docs.microsoft.com/en-us/ef/core/querying/filters) on the entity before mapping to a DTO. This is useful when you are using Query Filters for soft delete.
+
+### Note about DTO mapping for all read methods
 When reading to a DTO sometimes the default AutoMapper mapping may not do produce the LINQ you want. 
 In that case you need to add a `PerDtoConfig<TDto,TEntity>` class, where you can alter the read mapping. 
 See [this link](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#perdtoconfigtdto-tentity---optional-configuration-for-a-specific-dto) on how to do that.
