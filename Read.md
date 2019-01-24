@@ -37,6 +37,19 @@ This method allows you to add a LINQ query on the entity type, i.e. before the m
 - You can filter on properties that aren't in the DTO version.
 - You can apply the method `.IgnoreQueryFilters()` to the entity to turn off any [Query Filter](https://docs.microsoft.com/en-us/ef/core/querying/filters) on the entity before mapping to a DTO. This is useful when you are using Query Filters for soft delete.
 
+Here is an example
+```csharp
+public class BookTitleOnlyDto : ILinkToEntity<Book>
+{
+    public string Title { get; set; }
+}
+
+//... code in your action/razor page etc.
+
+var dto = service.ProjectFromEntityToDto<Book,BookTitleOnlyDto>(
+    x => x.Where(y => y.BookId == 1)).Single();
+```
+
 ### Note about DTO mapping for all read methods
 When reading to a DTO sometimes the default AutoMapper mapping may not do produce the LINQ you want. 
 In that case you need to add a `PerDtoConfig<TDto,TEntity>` class, where you can alter the read mapping. 
