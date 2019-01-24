@@ -50,7 +50,7 @@ var dto = service.ProjectFromEntityToDto<Book,BookTitleOnlyDto>(
     x => x.Where(y => y.BookId == 1)).Single();
 ```
 
-### Note about DTO mapping for all read methods
+## Note about DTO mapping for all read methods
 When reading to a DTO sometimes the default AutoMapper mapping may not do produce the LINQ you want. 
 In that case you need to add a `PerDtoConfig<TDto,TEntity>` class, where you can alter the read mapping. 
 See [this link](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#perdtoconfigtdto-tentity---optional-configuration-for-a-specific-dto) on how to do that.
