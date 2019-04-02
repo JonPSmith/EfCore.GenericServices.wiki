@@ -1,7 +1,7 @@
 The update of an entity in the database uses CrudServices's `UpdateAndSave` method.
 In web applications this has a typical two-stage update consisting of
 1. `ReadSingle<EntityOrDto>(key)` to show the user the current state, some of which will be editable.
-2. `UpdateAndSave(Data)` to update the entity.
+2. `UpdateAndSave(Data)` or `UpdateAndSave(JsonPatchDocument)` to update the entity.
 
 The RazorAppPage application contains multiple examples of the use of the `UpdateAndSave` method:
 ### Updates of DDD-styled entity classes
@@ -12,11 +12,17 @@ The RazorAppPage application contains multiple examples of the use of the `Updat
 ### Updates of standard-styled entity classes
 - [Pages/Authors/Edit](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs) - updates an `Author` entity using the AutoMapper Save mapping.
 
+### Example of JSON Patch
+See article [Pragmatic Domain-Driven Design: supporting JSON Patch in Entity Framework Core](https://www.thereformedprogrammer.net/pragmatic-domain-driven-design-supporting-json-patch-in-entity-framework-core/) for more on this.
+
+
 **Potential security issue with standard-styled entity classes**  
 For standard-styled entity classes, or any updates done by AutoMapper it is really important to use the
 `[ReadOnly(true)]` attribute to mark those properties you DON'T want updated in the database (see 
 [this doc](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#readonlytrue---tells-genericservices-which-properties-are-only-for-read-not-write)).  
 Otherwise **you have a vulnerability**, as the values that you showed but didn't expect to change, like the title, could be changed by someone hacking the HTTP request.
+
+*NOTE: You do not need `[ReadOnly(true)]` when using DDD-styled entity classes.*
 
 ## Notes
 1. If the entity class has any methods that return `void` or `IStatusGeneric` then it will look at these to do the update. Otherwise it tries to use AutoMapper.
