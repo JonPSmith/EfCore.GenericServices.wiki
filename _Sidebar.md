@@ -6,6 +6,7 @@
 
 #### Introduction/Overview
 * [GenericServices Article](https://www.thereformedprogrammer.net/genericservices-a-library-to-provide-crud-front-end-services-from-a-ef-core-database/)
+* [Design Philosophy Article](https://www.thereformedprogrammer.net/genericservices-design-philosophy-tips-and-techniques/)
 * [[What entity style to use?]]
 * [[GenericServices and DTOs]]
 * [[DDD entity patterns]]
