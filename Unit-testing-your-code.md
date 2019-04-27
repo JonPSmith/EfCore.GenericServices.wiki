@@ -19,7 +19,7 @@ public void TestProjectBookTitleSingleOk()
         context.SeedDatabaseFourBooks();
 
         var utData = context.SetupSingleDtoAndEntities<BookTitle>();
-        var service = new CrudServices(context, utData.Wrapped);
+        var service = new CrudServices(context, utData.ConfigAndMapper);
 
         //ATTEMPT
         var dto = service.ReadSingle<BookTitle>(1);
