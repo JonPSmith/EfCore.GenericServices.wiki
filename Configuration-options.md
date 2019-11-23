@@ -33,8 +33,10 @@ How you use this is up to you, but here are some suggestions:
 If you set this property to a method it will be called if there is an exception when SaveChanges/Async
 is called. You method should either:
 1. Return a IStatusGeneric if it handled the exception (either by returning a error message or a 
-status message) if it successfully handled the exception.
+status message) if it successfully converted the exception into a user-friendly error that you can show to user.
 2. Returns null if it didn't recognise the exception/error and couldn't handle it. In that case the code will rethrow the exception and it will bubble up to the top.
+
+See the article [Entity Framework Core – validating data and catching SQL errors](https://www.thereformedprogrammer.net/entity-framework-core-validating-data-and-catching-sql-errors/) for an example of how to do this.
 
 ## 4. ReadSingle and nulls
 
