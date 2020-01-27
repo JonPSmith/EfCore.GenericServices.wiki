@@ -23,6 +23,7 @@ public void AddReviewWithInclude(int numStars, string comment, string voterName)
     _reviews.Add(new Review(numStars, comment, voterName));
 }
 ```
+
 This is shorter/simpler than the original version because the `Reviews` collection has been loaded before the method is called.
 
 More information on the what the `IncludeThen` attribute parameters are, and how they are combined can be found in [this section of the "GenericServices and DTOs" page](https://github.com/JonPSmith/EfCore.GenericServices/wiki/GenericServices-and-DTOs#includethen-attribute).
