@@ -1,5 +1,7 @@
 # IncludeThen feature
 
+*There is a four page article about this feature available via [this link](https://www.thereformedprogrammer.net/improving-domain-driven-design-updates-in-efcore-genericservices/).*
+
 Version 3.1.0 of EfCore.GenericServices added an attribute to make writing DDD-styled updates of relationships easier. This attribute allows you to ask the `UpdateAndSave`/Async method to add `Include` and `ThenInclude` methods to the load on the entity.  
 Here is an example:
 ```c#
