@@ -21,7 +21,8 @@
 * Example CRUD
   - [[Create]]
   - [[Read]]
-  - [[Update]]
+  - [[Update]] 
+      - [[IncludeThen Feature]]
   - [[Delete]]
   - [[BeforeDisplay and BeforeSave]]
   - [[Async versions]]
