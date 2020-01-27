@@ -10,6 +10,8 @@ The Wiki contains the documentation for the EfCore.GenericServices library (refe
 [RazorPageApp](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/RazorPageApp), which can be run locally (it uses a SQLite in-memory database so that it will run on any platform). 
 - An example EF Core [DataLayer](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer). This is important because it shows how to build Domain-Driven Design (DDD)-styled entity classes which GenericServices can work with.
 
+**WARNING: If you are updating to version 3.1.0 you may need to install the NuGet package [GenericServices.StatusGeneric](https://www.nuget.org/packages/GenericServices.StatusGeneric/) in the project that has the entity classes in.**
+
 ## How the documentation is arranged
 The sidebar places **Examples** right at the top, as most programmers like to see the code in action.
 The First-level page gives you an overview of the example code, with links to the key classes/views to look at.
