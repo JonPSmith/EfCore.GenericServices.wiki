@@ -52,6 +52,54 @@ properties that are null or have the `ReadOnly(true)` attribute.*
 to a parameter in a access method, which improves the likelyhood of a good match
 (NOTE: in DDD-styled create/update any primary key properties are also set as ReadOnly(true)).*
 
+## `IncludeThen` attribute
+Version 3.1.0 of EfCore.GenericServices added an attribute to make writing DDD-styled updates of relationships easier. This attribute allows you to ask the `UpdateAndSave`/Async method to add `Include` and `ThenInclude` methods to the load on the entity.  
+Here is an example:
+```c#
+[IncludeThen(nameof(Book.Reviews))]
+public class AddReviewWithIncludeDto : ILinkToEntity<Book>
+{
+    public int BookId { get; set; }
+    public string VoterName { get; set; }
+    public int NumStars { get; set; }
+    public string Comment { get; set; }
+}
+```
+
+Which internally be turned into
+```c#
+var book = context.DbSet<Book>()
+      .Include(x => x.Reviews)
+      .SingleOrDefault(x => x.BookId == dto.BookId) ;
+```
+This makes the the DDD access methods that update relationships simpler to write. See the `AddReviewWithInclude` in the [Book class](#).
+### More information on the `IncludeThen` attribute
+- The `IncludeThen` parameters are string and I recommend using `nameof(EntityType.RelationalProperty)` as its safer, but you can also just give the relational property name as a string, e.g. "Reviews".
+- The `IncludeThen` attribute takes multiple parameters. The first is an `Include` and any following parameters are `ThenInclude` calls. So:
+```c#
+[ThenInclude( "Child", "Grandchild", "GreatGrandchild")
+public class ExampleClass : ILinkToEntity<Parent>
+{
+   public int Id {get; set;}
+   //... properties left out
+```
+Would turn into
+```c#
+context.DbSet<Parent>()
+   .Include(x => x.Child)
+   .ThenInclude(x => x.Grandchild)
+   .ThenInclude(x => x.GreatGrandchild)
+   .SingleOrDefault(x => x.Id== dto.Id) ;
+```
+- You can have multiple `ThenInclude` attributes applied to the same class, e.g.
+```c#
+[IncludeThen(nameof(Book.Reviews))]
+[IncludeThen(nameof(Book.AuthorsLink), nameof(BookAuthor.Author))]
+private class AnotherDto : ILinkToEntity<Book>
+{
+   \\... rest of code left out
+```
+
 ## `PerDtoConfig<TDto, TEntity>` - optional configuration for a specific DTO
 You can create a configuration file for a specific DTO by creating a class that inherits 
 from the abstract class, `PerDtoConfig<TDto, TEntity>`. This allows you to change various things,
