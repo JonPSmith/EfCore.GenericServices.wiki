@@ -19,7 +19,8 @@ These are more complex because you often need the relationship loaded before you
 #### Use `IncludeThen` attribute to load the relationship before calling the method - see  
 - `AddReviewWithInclude` method - adds a new review to the book.
 - `RemoveReviewWithInclude` method - removes a review from the book.
-See [IncludeThen Feature](https://github.com/JonPSmith/EfCore.GenericServices/wiki/IncludeThen-feature) page for more information.
+
+See [IncludeThen Feature](https://github.com/JonPSmith/EfCore.GenericServices/wiki/IncludeThen-feature) page for more information on how to use `IncludeThen` attribute on your DTO.
 
 #### Add `DbContext` or `YourDbContext` as a parameter in your method
 Here you have access to the database via the `context` parameter that EfCore.GenericServices will provide. This allows full control over how you access the database (but you mustn't call `SaveChanges`!). Here are some examples.
