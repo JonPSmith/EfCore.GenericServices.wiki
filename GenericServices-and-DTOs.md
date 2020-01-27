@@ -72,7 +72,7 @@ var book = context.DbSet<Book>()
       .Include(x => x.Reviews)
       .SingleOrDefault(x => x.BookId == dto.BookId) ;
 ```
-This makes the the DDD access methods that update relationships simpler to write. See the `AddReviewWithInclude` in the [Book class](#).
+This makes the the DDD access methods that update relationships simpler to write. See the `AddReviewWithInclude` in the [Book class](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Book.cs).
 #### More information on the `IncludeThen` attribute
 - The `IncludeThen` parameters are string and I recommend using `nameof(EntityType.RelationalProperty)` as its safer, but you can also just give the relational property name as a string, e.g. "Reviews".
 - The `IncludeThen` attribute takes multiple parameters. The first is an `Include` and any following parameters are `ThenInclude` calls. So:
