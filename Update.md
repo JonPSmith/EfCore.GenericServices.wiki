@@ -3,12 +3,29 @@ In web applications this has a typical two-stage update consisting of
 1. `ReadSingle<EntityOrDto>(key)` to show the user the current state, some of which will be editable.
 2. `UpdateAndSave(Data)` or `UpdateAndSave(JsonPatchDocument)` to update the entity.
 
+## Updates of DDD-styled entity classes
+In a DDD-styled class you will have a series of methods to update the data inside the class. There are two types of updates.
+
+*The example methods are taken from the [Book](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/DataLayer/EfClasses/Book.cs) class in this repo.*
+
+### Updates to properties in the class
+These are fairly simple, often taking the data provided to the method and updating the properties. 
+- `UpdatePublishedOn` method - updates book's PublishedOn property.
+- `AddPromotion` method- adds/updates a price promotion on a book. This returns `IStatusGeneric` because it contains some error checks.
+- `RemovePromotion` - removes a price promotion on a book (**See note 4**).
+
+### Updates to relationships 
+These are more complex because you often need the relationship loaded before you can update it. You have two options:
+#### Use `IncludeThen` attribute to load the relationship before calling the method - see  
+- `AddReviewWithInclude` method - adds a new review to the book.
+- `RemoveReviewWithInclude` method - removes a review from the book.
+See [IncludeThen Feature](https://github.com/JonPSmith/EfCore.GenericServices/wiki/IncludeThen-feature) page for more information.
+
+#### Add `DbContext` or `YourDbContext` as a parameter in your method
+Here you have access to the database via the `context` parameter that EfCore.GenericServices will provide. This allows full control over how you access the database (but you mustn't call `SaveChanges`!). Here are some examples.
+- `AddReview` method - adds a new review to the book.
+- `RemoveReview` method - removes a review from the book.
 The RazorAppPage application contains multiple examples of the use of the `UpdateAndSave` method:
-### Updates of DDD-styled entity classes
-- [Pages/Home/ChangePubDate](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/ChangePubDate.cshtml.cs) - updates book's PublishedOn property.
-- [Pages/Home/AddReview](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddReview.cshtml.cs) - adds a new review to the book.
-- [Pages/Home/AddPromotion](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/AddPromotion.cshtml.cs) - adds/updates a price promotion on a book.
-- [Pages/Home/RemovePromotion](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Home/RemovePromotion.cshtml.cs) - removes a price promotion on a book (**See note 4**).
 ### Updates of standard-styled entity classes
 - [Pages/Authors/Edit](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/RazorPageApp/Pages/Authors/Edit.cshtml.cs) - updates an `Author` entity using the AutoMapper Save mapping.
 
