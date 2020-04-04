@@ -6,6 +6,7 @@ in the main application so that
    - ... you can use `ICrudServices` in your front-end code.
 - Install the same EfCore.GenericServices library in the project/assembly where your DTOs are,
 so that you can apply the `ILinkToEntity<TEntity>` interface to mark the DTOs.
+- If you are using DDD-styled classes with EF Core, then you need to add the NuGet library [GenericServices.StatusGeneric](https://www.nuget.org/packages/GenericServices.StatusGeneric/) if you want to return `IStatusGeneric` from your DDD methods - see [[What does GenericServices expect in a DDD-styled entity?]].
 
 ## Registering GenericServices with DI in ASP.NET Core
 Once you have installed the EfCore.GenericServices NuGet in your ASP.NET Core application
