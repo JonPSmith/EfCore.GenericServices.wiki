@@ -44,7 +44,8 @@ This means if your method needs some other part of the relationship then it must
 You are allowed to have the `DbContext` as one of the parameters in your method call (either your actual
 DbContext or the generic `DbContext` class). 
 
-You can standard constructors and update methods that return void, but if you want to return a `IStatusGeneric`, then you can. This allows you to return errors, or a success Message. The rules are:
+You can standard constructors and update methods that return void, but if you want to return a `IStatusGeneric`, then you can. This allows you to return errors, or a success Message.  The rules are:
+- You need to add the NuGet library [GenericServices.StatusGeneric](https://www.nuget.org/packages/GenericServices.StatusGeneric/) in the assembly(s) that your entity classes are in.
 - For update methods they can return `IStatusGeneric`. This status result is combined into the `CrudServices`' status.
 - For static methods used to create an entity instance it must return the type `IStatusGeneric<TEntity>`. 
 Again, the status result is combined into the `CrudServices`' status, and the primary key(s) are copied back into the
