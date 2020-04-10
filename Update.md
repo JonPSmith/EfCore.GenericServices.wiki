@@ -3,6 +3,8 @@ In web applications this has a typical two-stage update consisting of
 1. `ReadSingle<EntityOrDto>(key)` to show the user the current state, some of which will be editable.
 2. `UpdateAndSave(Data)` or `UpdateAndSave(JsonPatchDocument)` to update the entity.
 
+*NOTE: The `UpdateAndSave` method uses EF Core Tracking Snapshots for updates, not the `Update` method. This means it produces efficient database updates.*
+
 ## Updates of DDD-styled entity classes
 In a DDD-styled class you will have a series of methods to update the data inside the class. There are two types of updates.
 
