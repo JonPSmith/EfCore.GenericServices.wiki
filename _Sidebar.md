@@ -19,6 +19,7 @@
 #### "How to" section
 * [[Installing GenericServices]]
 * [[Configuration options]]
+* [[Getting an instance of ICrudServices]]
 * Example CRUD
   - [[Create]]
   - [[Read]]
