@@ -38,7 +38,7 @@ services.ConfigureGenericServicesEntities(typeof(BookDbContext), typeof(OrderDbC
 ```
 
 ### Configuring GenericServices when registering with DI 
-Tf you want to provide some configuration then it looks like this
+If you want to provide some configuration then it looks like this
 ```csharp
 services.GenericServicesSimpleSetup<DevDbContext>(new GenericServicesConfig
     {
