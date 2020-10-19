@@ -46,8 +46,7 @@ Otherwise **you have a vulnerability**, as the values that you showed but didn't
 
 ## Notes
 1. If the entity class has any methods that return `void` or `IStatusGeneric` then it will look at these to do the update. Otherwise it tries to use AutoMapper.
-2. If there are methods in the entity it will try to match the DTOs name, (minus a 
-[set of possible DTO endings](https://github.com/JonPSmith/EfCore.GenericServices/blob/master/GenericServices/Internal/Decoders/DecodedDto.cs#L197)) with a method. If there is a match it will set this as the default method to use.
+2. If there are methods in the entity it will try to match the DTOs name, (minus this set of possible DTO endings: "Dto", "VM", or "ViewModel" ignoring case). If there is a match it will set this as the default method to use.
 3. You can state exactly what type/name of method/AutoMapper you want to use, by providing a second parameter to the command, e.g. `_service.UpdateAndSave(Data, "UpdatePublishedOn")`. This is useful if there are multiple methods that will match the DTO non-read-only properties (*See [How GenericServices matches a DTO to a DDD method](https://github.com/JonPSmith/EfCore.GenericServices/wiki/DDD-entity-patterns#how-genericservices-matches-a-dto-to-a-ddd-method) for more on this)*.  
 The options for the second parameter are:
    - **methodName** - use a specific named static method, e.g. "AddPromotion"
