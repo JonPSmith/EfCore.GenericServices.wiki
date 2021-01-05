@@ -14,7 +14,6 @@
 * [[GenericServices and DTOs]]
 * [[DDD entity patterns]]
 * [[Unit testing your code]]
-* [[Performance figures]]
 
 #### "How to" section
 * [[Installing GenericServices]]
