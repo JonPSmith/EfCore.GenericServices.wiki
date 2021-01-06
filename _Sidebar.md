@@ -1,7 +1,6 @@
 #### Articles
 * [Overview Article](https://www.thereformedprogrammer.net/genericservices-a-library-to-provide-crud-front-end-services-from-a-ef-core-database/)
 * [Improved DDD updates](https://www.thereformedprogrammer.net/improving-domain-driven-design-updates-in-efcore-genericservices/)
-* [Design Philosophy Article](https://www.thereformedprogrammer.net/genericservices-design-philosophy-tips-and-techniques/)
 
 #### Examples
 * [[RazorPageApp]]
