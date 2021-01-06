@@ -5,11 +5,10 @@ If you are new to EfCore.GenericServices then make sure to have had a look at th
 which gives an overview of the library. You might also want to look at the longer 
 [introductory article](https://www.thereformedprogrammer.net/genericservices-a-library-to-provide-crud-front-end-services-from-a-ef-core-database/).
 
-The Wiki contains the documentation for the EfCore.GenericServices library (referred to as GenericServices in the docs) - see the RHS sidebar. But if you are like me you like to see the code in action, then you are in luck. This repo contains:
-- An example ASP.NET Core Razor Page application called 
-[RazorPageApp](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/RazorPageApp), which can be run locally (it uses a SQLite in-memory database so that it will run on any platform). 
-- [ASP.NET Core MVC version](https://github.com/JonPSmith/EfCoreSqlAndCosmos/blob/master/EfCoreSqlAndCosmos/Controllers/SqlController.cs), with IncludeThen feature. See AddReview/RemoveReview methods in [Book class](https://github.com/JonPSmith/EfCoreSqlAndCosmos/blob/master/DataLayer/EfClassesSql/Book.cs).
-- An example EF Core [DataLayer](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer). This is important because it shows how to build Domain-Driven Design (DDD)-styled entity classes which GenericServices can work with.
+The Wiki contains the documentation for the EfCore.GenericServices library (referred to as GenericServices in the docs) - see the RHS sidebar. But if you are like me you like to see the code in action, then you are in luck: Here are two versions to look at. The first uses a Domain-Driven Design (DDD) approach, which GenericServices can handle.
+
+- [ASP.NET Core MVC app (NET 5)](https://github.com/JonPSmith/EfCoreinAction-SecondEdition/tree/Part3) which goes with my book [Entity Framework Core in Action, second edition](https://bit.ly/EfCoreBookEd2). This is a large and complex application which uses GenericServices for much of the updates. This can be run locally, but it relies of the localdb SQL Server running on your development computer.
+- [An old ASP.NET Core Razor Page application (NET 2.1)](https://github.com/JonPSmith/EfCore.GenericServices/tree/Version3-2-2/RazorPageApp) which can be run locally (it uses a SQLite in-memory database so that it will run on any platform).
 
 ## Versions of EfCore.GenericServices
 
