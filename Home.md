@@ -11,6 +11,13 @@ The Wiki contains the documentation for the EfCore.GenericServices library (refe
 - [ASP.NET Core MVC version](https://github.com/JonPSmith/EfCoreSqlAndCosmos/blob/master/EfCoreSqlAndCosmos/Controllers/SqlController.cs), with IncludeThen feature. See AddReview/RemoveReview methods in [Book class](https://github.com/JonPSmith/EfCoreSqlAndCosmos/blob/master/DataLayer/EfClassesSql/Book.cs).
 - An example EF Core [DataLayer](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer). This is important because it shows how to build Domain-Driven Design (DDD)-styled entity classes which GenericServices can work with.
 
+## Versions of EfCore.GenericServices
+
+Since the release of EF Core 5 I couldn't differentiate between EF Core version using netstandard, so from EF Core 5 onward the first number in the version number of this library defines what version of EF Core it works for. So
+
+- [EfCore.GenericServices, version 5.?.?](https://www.nuget.org/packages/EfCore.GenericServices/) works with EF Core 5
+- [EfCore.GenericServices, version 3.2.2](https://www.nuget.org/packages/EfCore.GenericServices/3.2.2) works with EF Core 2.1, 3.0, and 3.1
+
 ## How the documentation is arranged
 The sidebar places **Examples** right at the top, as most programmers like to see the code in action.
 The First-level page gives you an overview of the example code, with links to the key classes/views to look at.
