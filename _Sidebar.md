@@ -3,8 +3,6 @@
 * [Improved DDD updates](https://www.thereformedprogrammer.net/improving-domain-driven-design-updates-in-efcore-genericservices/)
 
 #### Examples
-* [[RazorPageApp]]
-  - [Source code](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/RazorPageApp)
 * [[EF Core database]]
   - [Source code](https://github.com/JonPSmith/EfCore.GenericServices/tree/master/DataLayer)
 
