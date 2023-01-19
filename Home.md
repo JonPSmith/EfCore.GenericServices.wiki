@@ -14,7 +14,7 @@ The Wiki contains the documentation for the EfCore.GenericServices library (refe
 
 Since the release of EF Core 5 I couldn't differentiate between EF Core version using netstandard, so from EF Core 5 onward the first number in the version number of this library defines what version of EF Core it works for. So
 
-- [EfCore.GenericServices, version 5.?.?](https://www.nuget.org/packages/EfCore.GenericServices/) works with EF Core 5
+- EfCore.GenericServices 5.2.0 and above supports EF Core 5.10, EF Core 6.0 and EF Core 7.0
 - [EfCore.GenericServices, version 3.2.2](https://www.nuget.org/packages/EfCore.GenericServices/3.2.2) works with EF Core 2.1, 3.0, and 3.1
 
 ## How the documentation is arranged
